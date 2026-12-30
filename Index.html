@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alvan Pinturas | Rio Branco - AC</title>
+  <meta name="description" content="Alvan: serviços de pintura em Rio Branco, Acre. Solicite seu orçamento.">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="#inicio" class="logo">Alvan</a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#orcamento">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="destaque">
+      <div class="container">
+        <p class="chamada">Pintura em Rio Branco - AC</p>
+        <h1>Cor nova e acabamento caprichado para o seu espaço</h1>
+        <p>A Alvan cuida da pintura da sua casa, loja ou empresa.</p>
+        <div class="botoes">
+          <a href="#orcamento" class="botao botao-principal">Pedir orçamento</a>
+          <a href="https://wa.me/5568999858010" class="botao botao-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="secao">
+      <div class="container">
+        <h2>Nossos serviços</h2>
+        <div class="cartoes">
+          <article class="cartao">
+            <h3>Pintura residencial</h3>
+            <p>Ambientes internos, fachadas, muros e tetos.</p>
+          </article>
+          <article class="cartao">
+            <h3>Pintura comercial</h3>
+            <p>Lojas, escritórios e outros espaços de trabalho.</p>
+          </article>
+          <article class="cartao">
+            <h3>Textura e acabamentos</h3>
+            <p>Efeitos e texturas para valorizar as paredes.</p>
+          </article>
+          <article class="cartao">
+            <h3>Portas e grades</h3>
+            <p>Pintura de superfícies de madeira e metal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="secao">
+      <div class="container">
+        <h2>Sobre a Alvan</h2>
+        <p>Atendemos Rio Branco e região, com atenção ao preparo das superfícies, à limpeza e ao acabamento.</p>
+        <ol class="passos">
+          <li><strong>Você envia o pedido</strong> pelo formulário.</li>
+          <li><strong>Entramos em contato</strong> para entender o serviço.</li>
+          <li><strong>Você recebe o orçamento</strong> e decide.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="orcamento" class="secao">
+      <div class="container">
+        <h2>Solicite seu orçamento</h2>
+        <p>Preencha os campos abaixo.</p>
+
+        <form id="form-orcamento" class="formulario" method="post">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" maxlength="100" required>
+
+          <label for="telefone">Telefone/WhatsApp (com DDD)</label>
+          <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(68) 90000-0000" maxlength="20" required>
+
+          <label for="bairro">Bairro</label>
+          <input type="text" id="bairro" name="bairro" maxlength="100" required>
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="150" required>
+
+          <!-- Campo invisível contra robôs: deve ficar vazio -->
+          <div class="armadilha" aria-hidden="true">
+            <label for="site">Não preencha este campo</label>
+            <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" id="botao-enviar" class="botao botao-principal">Enviar pedido</button>
+
+          <p id="mensagem-form" class="mensagem" role="status" aria-live="polite"></p>
+
+          <p class="privacidade">Seus dados serão usados somente para responder ao pedido de orçamento.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>Alvan</strong> · Pintura em Rio Branco - AC</p>
+      <p><a href="https://wa.me/5568999858010" target="_blank" rel="noopener">WhatsApp: (68) 99985-8010</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
