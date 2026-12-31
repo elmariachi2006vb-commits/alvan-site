@@ -1,0 +1,203 @@
+/* Alvan Pinturas - painel administrativo (complementa css/estilo.css) */
+
+.painel-conteudo {
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+.painel-conteudo h1 {
+  margin-bottom: 4px;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+}
+
+#usuario-logado {
+  color: var(--azul-claro);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+/* Pesquisa e filtro */
+.filtros {
+  display: grid;
+  gap: 6px;
+  margin: 24px 0 16px;
+  padding: 18px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--azul-medio);
+}
+
+.filtros label {
+  font-weight: 700;
+}
+
+.filtros input,
+.filtros select {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #9aabc7;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--texto-escuro);
+  background: var(--branco);
+}
+
+.filtros input {
+  margin-bottom: 10px;
+}
+
+.filtros select:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 3px;
+}
+
+#contador {
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: var(--azul-claro);
+}
+
+#mensagem-painel {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: var(--texto-escuro);
+  background: var(--branco);
+}
+
+#mensagem-painel:empty {
+  display: none;
+}
+
+#mensagem-painel.sucesso {
+  color: #0b5e2f;
+  background: #dcfce7;
+}
+
+#mensagem-painel.erro {
+  color: #912018;
+  background: #fee4e2;
+}
+
+/* Lista de orçamentos */
+.lista-orcamentos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.cartao-orcamento {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--raio);
+  border-left: 7px solid var(--amarelo);
+  color: var(--texto-escuro);
+  background: var(--branco);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.cartao-orcamento.pendente {
+  border-left-color: var(--amarelo-escuro);
+}
+
+.cartao-orcamento.atendido {
+  border-left-color: var(--verde);
+  background: #eef8f2;
+}
+
+.cartao-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cartao-cabecalho h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.selo {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.pendente .selo {
+  color: #5c3b00;
+  background: #ffe8a3;
+}
+
+.atendido .selo {
+  color: var(--branco);
+  background: var(--verde);
+}
+
+.dados {
+  display: grid;
+  gap: 8px;
+}
+
+.dados p {
+  overflow-wrap: anywhere;
+}
+
+.dados strong {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #4a5a78;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.acoes .botao {
+  flex: 1 1 130px;
+  min-height: 48px;
+  padding: 11px 16px;
+}
+
+.botao-atender {
+  color: var(--branco);
+  background: var(--azul-medio);
+}
+
+.botao-atender:hover {
+  background: var(--azul-escuro);
+}
+
+.lista-vazia {
+  grid-column: 1 / -1;
+  padding: 32px 20px;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  text-align: center;
+  color: var(--azul-claro);
+}
+
+/* Computador */
+@media (min-width: 700px) {
+  .filtros {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    column-gap: 16px;
+  }
+
+  .filtros input {
+    margin-bottom: 0;
+  }
+}
