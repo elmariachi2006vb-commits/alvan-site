@@ -7,7 +7,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Y3evUcc3rjdlHFQbn4fdfQ_ju4Hm_7V
 
 // O login só fica salvo no painel /admin.
 // No site público, o formulário sempre envia como visitante.
-const AREA_ADMIN = /\/admin(?:\/|$)/.test(window.location.pathname);
+const AREA_ADMIN = window.location.pathname.includes("/admin");
 
 // Cliente usado por js/site.js e admin/admin.js
 window.clienteSupabase = window.supabase.createClient(
