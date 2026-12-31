@@ -1,1 +1,122 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Administrativo | Alvan Pinturas</title>
+
+  <link rel="stylesheet" href="../css/estilo.css">
+  <link rel="stylesheet" href="admin.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    .tela-login {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px 20px;
+      background: linear-gradient(135deg, var(--azul-escuro), var(--azul-medio));
+    }
+
+    .tela-login .formulario {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .tela-login h1 {
+      font-size: 1.6rem;
+      text-align: center;
+    }
+
+    .marca {
+      margin-bottom: 4px;
+      font-size: 2rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--azul-medio);
+      border-bottom: 4px solid var(--amarelo);
+      align-self: center;
+    }
+
+    .voltar {
+      margin-top: 20px;
+      padding: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <noscript>
+    <p>Ative o JavaScript para usar o painel.</p>
+  </noscript>
+
+  <main id="tela-login" class="tela-login">
+    <form id="form-login" class="formulario" method="post">
+      <p class="marca">Alvan</p>
+      <h1>Área administrativa</h1>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" autocomplete="username" required>
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+
+      <button type="submit" id="botao-entrar" class="botao botao-principal" disabled>
+        Entrar
+      </button>
+
+      <p id="mensagem-login" class="mensagem" role="status" aria-live="polite"></p>
+    </form>
+
+    <a href="../" class="voltar">← Voltar ao site</a>
+  </main>
+
+  <div id="painel" hidden>
+    <header class="topo">
+      <div class="container topo-conteudo">
+        <span class="logo">Alvan</span>
+        <nav class="menu" aria-label="Menu do painel">
+          <a href="../">Ver site</a>
+        </nav>
+        <button type="button" id="botao-sair" class="botao botao-principal">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <main class="container painel-conteudo">
+      <h1>Orçamentos</h1>
+      <p id="usuario-logado"></p>
+
+      <div class="filtros">
+        <label for="busca">Pesquisar</label>
+        <input type="search" id="busca" placeholder="Nome, telefone, bairro ou e-mail">
+
+        <label for="filtro-status">Situação</label>
+        <select id="filtro-status">
+          <option value="todos">Todos</option>
+          <option value="pendentes">Pendentes</option>
+          <option value="atendidos">Atendidos</option>
+        </select>
+      </div>
+
+      <p id="contador" aria-live="polite"></p>
+      <p id="mensagem-painel" class="mensagem" role="status" aria-live="polite"></p>
+      <div id="lista-orcamentos" class="lista-orcamentos"></div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
+
